@@ -6,6 +6,7 @@ import {
   KeyRound, Phone, UserCheck, Layers, CopyPlus
 } from 'lucide-react'
 import { supabase, isSupabaseConfigured } from './supabaseClient'
+import { Analytics } from '@vercel/analytics/react'
 
 const DEFAULT_PROFILES = [
   { id: 'owner-1', full_name: 'ইসরাফিল হাসান (মালিক)', role: 'owner', pin_code: '1234' },
@@ -1472,6 +1473,7 @@ export default function App() {
           </div>
         </div>
       )}
+      <Analytics />
     </div>
   )
 }
