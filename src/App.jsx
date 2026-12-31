@@ -1,12 +1,30 @@
-import React, { useState, useEffect, useMemo } from 'react'
 import {
-  Building2, Users, Receipt, FileBarChart2, ShieldCheck,
-  Plus, LogOut, Printer, CheckCircle2, AlertCircle, Lock,
-  Trash2, Edit3, Cloud, CloudOff, Menu, X, Wallet, Settings,
-  KeyRound, Phone, UserCheck, Layers, CopyPlus
-} from 'lucide-react'
-import { supabase, isSupabaseConfigured } from './supabaseClient'
-
+  AlertCircle,
+  Building2,
+  CheckCircle2,
+  Cloud, CloudOff,
+  CopyPlus,
+  Edit3,
+  FileBarChart2,
+  KeyRound,
+  Layers,
+  Lock,
+  LogOut,
+  Menu,
+  Phone,
+  Plus,
+  Printer,
+  Receipt,
+  Settings,
+  ShieldCheck,
+  Trash2,
+  UserCheck,
+  Users,
+  Wallet,
+  X
+} from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import { isSupabaseConfigured, supabase } from './supabaseClient';
 const DEFAULT_PROFILES = [
   { id: 'owner-1', full_name: 'ইসরাফিল হাসান (মালিক)', role: 'owner', pin_code: '1234' },
   { id: 'col-1', full_name: 'ম্যানেজার / কালেক্টর', role: 'collector', pin_code: '0000' },
@@ -26,6 +44,8 @@ const formatMoney = (n) => `৳${Number(n || 0).toLocaleString('en-US')}`
 const currentMonthStr = () => new Date().toISOString().slice(0, 7)
 
 export default function App() {
+const [authMeta, setAuthMeta] = useState({ session: null, role: null, lockScreen: () => {} });
+const isOwner = authMeta.role === 'owner'; 
   // Persisted Profiles (supports PIN change)
   const [profiles, setProfiles] = useState(() => {
     const saved = localStorage.getItem('me_profiles')
